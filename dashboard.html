@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Offer Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            background: linear-gradient(
+                135deg,
+                #ff9a9e,
+                #fad0c4,
+                #fbc2eb,
+                #a18cd1
+            );
+
+            padding:30px;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+
+            width:100%;
+
+            background: rgba(255,255,255,0.25);
+
+            backdrop-filter: blur(10px);
+
+            border-radius:20px;
+
+            padding:20px 30px;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            box-shadow:0 8px 32px rgba(0,0,0,0.2);
+
+            border:1px solid rgba(255,255,255,0.3);
+
+            margin-bottom:30px;
+        }
+
+        .navbar h1{
+            color:white;
+            letter-spacing:1px;
+        }
+
+        .navbar button{
+
+            padding:10px 20px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background: linear-gradient(
+                45deg,
+                #6a11cb,
+                #2575fc
+            );
+
+            color:white;
+
+            cursor:pointer;
+
+            font-weight:bold;
+
+            transition:0.3s;
+        }
+
+        .navbar button:hover{
+
+            transform:translateY(-2px);
+
+            box-shadow:
+            0 10px 20px rgba(37,117,252,0.4);
+        }
+
+        /* DASHBOARD CARDS */
+
+        .dashboard{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(220px,1fr));
+
+            gap:25px;
+
+            margin-bottom:40px;
+        }
+
+        .card{
+
+            background: rgba(255,255,255,0.25);
+
+            backdrop-filter: blur(10px);
+
+            border-radius:20px;
+
+            padding:25px;
+
+            color:white;
+
+            box-shadow:0 8px 32px rgba(0,0,0,0.2);
+
+            border:1px solid rgba(255,255,255,0.3);
+
+            transition:0.3s;
+        }
+
+        .card:hover{
+
+            transform:translateY(-5px) scale(1.03);
+
+            box-shadow:
+            0 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .card h2{
+
+            font-size:18px;
+
+            margin-bottom:15px;
+        }
+
+        .card p{
+
+            font-size:32px;
+
+            font-weight:bold;
+        }
+
+        /* TABLE */
+
+        .table-container{
+
+            background: rgba(255,255,255,0.25);
+
+            backdrop-filter: blur(10px);
+
+            border-radius:20px;
+
+            padding:25px;
+
+            box-shadow:0 8px 32px rgba(0,0,0,0.2);
+
+            border:1px solid rgba(255,255,255,0.3);
+        }
+
+        .table-container h2{
+
+            color:white;
+
+            margin-bottom:20px;
+        }
+
+        table{
+
+            width:100%;
+
+            border-collapse:collapse;
+
+            color:white;
+        }
+
+        th{
+
+            background: rgba(255,255,255,0.2);
+
+            padding:15px;
+
+            text-align:left;
+        }
+
+        td{
+
+            padding:15px;
+
+            border-bottom:
+            1px solid rgba(255,255,255,0.2);
+        }
+
+        tr:hover{
+
+            background: rgba(255,255,255,0.1);
+        }
+
+        .status{
+
+            padding:8px 14px;
+
+            border-radius:20px;
+
+            font-size:14px;
+
+            font-weight:bold;
+
+            display:inline-block;
+        }
+
+        .confirmed{
+            background:#28c76f;
+        }
+
+        .pending{
+            background:#ff9f43;
+        }
+
+        .cancelled{
+            background:#ea5455;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <h1>Smart Offer Dashboard</h1>
+
+        <button>
+            Logout
+        </button>
+
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="dashboard">
+
+        <div class="card">
+
+            <h2>Total Offers</h2>
+
+            <p>12</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Active Offers</h2>
+
+            <p>8</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Total Bookings</h2>
+
+            <p>154</p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Available Seats</h2>
+
+            <p>46</p>
+
+        </div>
+
+    </div>
+
+    <!-- RECENT BOOKINGS -->
+
+    <div class="table-container">
+
+        <h2>Recent Bookings</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Customer</th>
+
+                <th>Offer</th>
+
+                <th>Slot</th>
+
+                <th>Status</th>
+
+            </tr>
+
+            <tr>
+
+                <td>Keerthana</td>
+
+                <td>Gym Trial</td>
+
+                <td>10 AM - 11 AM</td>
+
+                <td>
+                    <span class="status confirmed">
+                        Confirmed
+                    </span>
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Rahul</td>
+
+                <td>Salon Offer</td>
+
+                <td>2 PM - 3 PM</td>
+
+                <td>
+                    <span class="status pending">
+                        Pending
+                    </span>
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <td>Priya</td>
+
+                <td>Restaurant Deal</td>
+
+                <td>7 PM - 8 PM</td>
+
+                <td>
+                    <span class="status cancelled">
+                        Cancelled
+                    </span>
+                </td>
+
+            </tr>
+
+        </table>
+
+         <a href="C:\Users\Keerthu\Downloads\offer page.html">Create offers</a>
+
+
+    </div>
+
+</body>
+
+</html>

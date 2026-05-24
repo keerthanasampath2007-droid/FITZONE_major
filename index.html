@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>FitZone - Gym Booking</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f5f5;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+
+            width:100%;
+
+            height:75px;
+
+            background:white;
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            padding:0 60px;
+
+            position:fixed;
+
+            top:0;
+
+            z-index:1000;
+
+            box-shadow:0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo{
+
+            font-size:32px;
+
+            font-weight:bold;
+
+            color:#ff4b2b;
+        }
+
+        .nav-links a{
+
+            text-decoration:none;
+
+            margin-left:30px;
+
+            color:#333;
+
+            font-weight:600;
+
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+
+            color:#ff4b2b;
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+
+            height:100vh;
+
+            background-image:
+
+            linear-gradient(
+                rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)
+            ),
+
+            url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop");
+
+            background-size:cover;
+
+            background-position:center;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            text-align:center;
+
+            padding:20px;
+        }
+
+        .hero-content{
+
+            color:white;
+
+            max-width:850px;
+        }
+
+        .hero-content h1{
+
+            font-size:75px;
+
+            margin-bottom:20px;
+
+            line-height:1.2;
+        }
+
+        .hero-content p{
+
+            font-size:24px;
+
+            margin-bottom:40px;
+
+            color:#f1f1f1;
+
+            line-height:1.6;
+        }
+
+        /* SEARCH BAR */
+
+        .search-box{
+
+            width:100%;
+
+            background:white;
+
+            border-radius:60px;
+
+            padding:12px;
+
+            display:flex;
+
+            align-items:center;
+
+            box-shadow:
+            0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .search-box input{
+
+            flex:1;
+
+            border:none;
+
+            outline:none;
+
+            padding:15px 20px;
+
+            font-size:18px;
+
+            border-radius:60px;
+        }
+
+        .search-box button{
+
+            padding:16px 35px;
+
+            border:none;
+
+            border-radius:50px;
+
+            background:#ff4b2b;
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .search-box button:hover{
+
+            background:#ff2e00;
+
+            transform:scale(1.05);
+        }
+
+        /* GALLERY SECTION */
+
+        .gallery-section{
+
+            padding:90px 80px;
+
+            background:#f8f8f8;
+        }
+
+        .gallery-title{
+
+            text-align:center;
+
+            font-size:50px;
+
+            color:#222;
+
+            margin-bottom:15px;
+        }
+
+        .gallery-subtitle{
+
+            text-align:center;
+
+            color:#666;
+
+            font-size:20px;
+
+            margin-bottom:60px;
+        }
+
+        .gallery{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(320px,1fr));
+
+            gap:35px;
+        }
+
+        .gallery-card{
+
+            position:relative;
+
+            overflow:hidden;
+
+            border-radius:25px;
+
+            height:450px;
+
+            cursor:pointer;
+
+            box-shadow:
+            0 10px 30px rgba(0,0,0,0.12);
+
+            transition:0.4s;
+        }
+
+        .gallery-card:hover{
+
+            transform:translateY(-10px);
+        }
+
+        .gallery-card img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+
+            transition:0.5s;
+        }
+
+        .gallery-card:hover img{
+
+            transform:scale(1.08);
+        }
+
+        .overlay{
+
+            position:absolute;
+
+            bottom:0;
+
+            width:100%;
+
+            padding:35px;
+
+            background:
+            linear-gradient(
+                transparent,
+                rgba(0,0,0,0.9)
+            );
+
+            color:white;
+        }
+
+        .overlay h2{
+
+            font-size:34px;
+
+            margin-bottom:10px;
+        }
+
+        .overlay p{
+
+            font-size:18px;
+
+            color:#ddd;
+
+            line-height:1.6;
+        }
+
+        /* OFFERS SECTION */
+
+        .offers{
+
+            padding:90px 80px;
+
+            background:white;
+        }
+
+        .offers h1{
+
+            text-align:center;
+
+            font-size:50px;
+
+            margin-bottom:60px;
+
+            color:#222;
+        }
+
+        .offer-container{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(320px,1fr));
+
+            gap:35px;
+        }
+
+        .offer-card{
+
+            background:#fff;
+
+            border-radius:25px;
+
+            overflow:hidden;
+
+            box-shadow:
+            0 8px 25px rgba(0,0,0,0.1);
+
+            transition:0.3s;
+        }
+
+        .offer-card:hover{
+
+            transform:translateY(-8px);
+        }
+
+        .offer-image{
+
+            height:250px;
+
+            background-size:cover;
+
+            background-position:center;
+        }
+
+        .offer-content{
+
+            padding:25px;
+        }
+
+        .offer-content h2{
+
+            margin-bottom:15px;
+
+            color:#222;
+        }
+
+        .offer-content p{
+
+            color:#666;
+
+            line-height:1.6;
+        }
+
+        .price{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:12px;
+
+            margin:18px 0;
+        }
+
+        .old{
+
+            text-decoration:line-through;
+
+            color:gray;
+
+            font-size:18px;
+        }
+
+        .new{
+
+            font-size:32px;
+
+            font-weight:bold;
+
+            color:#ff4b2b;
+        }
+
+        .discount{
+
+            background:#ffe5df;
+
+            color:#ff4b2b;
+
+            padding:5px 12px;
+
+            border-radius:20px;
+
+            font-size:14px;
+
+            font-weight:bold;
+        }
+
+        .offer-content button{
+
+            width:100%;
+
+            margin-top:20px;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:#ff4b2b;
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .offer-content button:hover{
+
+            background:#ff2e00;
+        }
+
+        /* FOOTER */
+
+        .footer{
+
+            background:#111;
+
+            color:white;
+
+            text-align:center;
+
+            padding:25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+
+            FitZone
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="C:\Users\Keerthu\Downloads\Home page.html">Home</a>
+
+            <a href="C:\Users\Keerthu\Downloads\offer_page.html">Offers</a>
+
+            <a href="#">Classes</a>
+
+            <a href="C:\Users\Keerthu\Downloads\Login.html">Admin Login</a>
+
+        </div>
+
+    </div>
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+
+                Discover Your
+                Perfect Fitness Class
+
+            </h1>
+
+            <p>
+
+                Book premium gym offers,
+                yoga sessions and fitness classes near you.
+
+            </p>
+
+            <div class="search-box">
+
+                <input
+                type="text"
+                placeholder="Search gym classes near you">
+
+                <button>
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GALLERY SECTION -->
+
+    <div class="gallery-section">
+
+        <h1 class="gallery-title">
+
+            Explore Fitness Experiences
+
+        </h1>
+
+        <p class="gallery-subtitle">
+
+            Premium gyms, yoga studios and fitness classes designed for you
+
+        </p>
+
+        <div class="gallery">
+
+            <!-- IMAGE 1 -->
+
+            <div class="gallery-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1974&auto=format&fit=crop">
+
+                <div class="overlay">
+
+                    <h2>Strength Training</h2>
+
+                    <p>
+
+                        Build power with expert trainers
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- IMAGE 2 -->
+
+            <div class="gallery-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1974&auto=format&fit=crop">
+
+                <div class="overlay">
+
+                    <h2>Yoga Sessions</h2>
+
+                    <p>
+
+                        Relax and improve flexibility
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- IMAGE 3 -->
+
+            <div class="gallery-card">
+
+                <img
+                src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=2070&auto=format&fit=crop">
+
+                <div class="overlay">
+
+                    <h2>Zumba Classes</h2>
+
+                    <p>
+
+                        Dance workouts with high energy
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- OFFERS SECTION -->
+
+    <div class="offers">
+
+        <h1>Trending Fitness Offers</h1>
+
+        <div class="offer-container">
+
+            <!-- CARD 1 -->
+
+            <div class="offer-card">
+
+                <div class="offer-image"
+
+                style="background-image:url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1974&auto=format&fit=crop')">
+
+                </div>
+
+                <div class="offer-content">
+
+                    <h2>Gym Trial Offer</h2>
+
+                    <p>
+
+                        Access premium gym equipment and trainers.
+
+                    </p>
+
+                    <div class="price">
+
+                        <p class="old">₹499</p>
+
+                        <p class="new">₹99</p>
+
+                        <div class="discount">
+
+                            80% OFF
+
+                        </div>
+
+                    </div>
+
+                    <button>
+
+                        Book Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="offer-card">
+
+                <div class="offer-image"
+
+                style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1974&auto=format&fit=crop')">
+
+                </div>
+
+                <div class="offer-content">
+
+                    <h2>Yoga Session</h2>
+
+                    <p>
+
+                        Improve flexibility and reduce stress.
+
+                    </p>
+
+                    <div class="price">
+
+                        <p class="old">₹799</p>
+
+                        <p class="new">₹249</p>
+
+                        <div class="discount">
+
+                            70% OFF
+
+                        </div>
+
+                    </div>
+
+                    <button>
+
+                        Book Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="offer-card">
+
+                <div class="offer-image"
+
+                style="background-image:url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=2070&auto=format&fit=crop')">
+
+                </div>
+
+                <div class="offer-content">
+
+                    <h2>Zumba Dance Class</h2>
+
+                    <p>
+
+                        Fun energetic cardio workout sessions.
+
+                    </p>
+
+                    <div class="price">
+
+                        <p class="old">₹699</p>
+
+                        <p class="new">₹199</p>
+
+                        <div class="discount">
+
+                            65% OFF
+
+                        </div>
+
+                    </div>
+
+                    <button>
+
+                        Book Now
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 FitZone. All Rights Reserved.
+
+    </div>
+
+</body>
+
+</html>

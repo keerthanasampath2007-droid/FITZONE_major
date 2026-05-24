@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Create Offer - FitZone</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+
+            background:#f5f5f5;
+
+            display:flex;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+
+            width:260px;
+
+            height:100vh;
+
+            background:#071126;
+
+            color:white;
+
+            position:fixed;
+
+            padding:30px 20px;
+        }
+
+        .logo{
+
+            font-size:42px;
+
+            font-weight:bold;
+
+            margin-bottom:60px;
+
+            color:#ff5a36;
+        }
+
+        .sidebar a{
+
+            display:block;
+
+            color:#ddd;
+
+            text-decoration:none;
+
+            padding:16px 18px;
+
+            margin-bottom:14px;
+
+            border-radius:14px;
+
+            transition:0.3s;
+
+            font-size:20px;
+        }
+
+        .sidebar a:hover{
+
+            background:#131d39;
+
+            color:white;
+
+            transform:translateX(5px);
+        }
+
+        /* MAIN CONTENT */
+
+        .main{
+
+            margin-left:260px;
+
+            width:100%;
+
+            padding:40px;
+        }
+
+        .topbar{
+
+            display:flex;
+
+            justify-content:space-between;
+
+            align-items:center;
+
+            margin-bottom:40px;
+        }
+
+        .topbar h1{
+
+            font-size:55px;
+
+            color:#222;
+        }
+
+        .admin-box{
+
+            background:white;
+
+            padding:14px 25px;
+
+            border-radius:16px;
+
+            box-shadow:
+            0 5px 15px rgba(0,0,0,0.08);
+
+            font-size:20px;
+        }
+
+        /* FORM CONTAINER */
+
+        .form-container{
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:30px;
+
+            box-shadow:
+            0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .form-title{
+
+            margin-bottom:35px;
+
+            font-size:38px;
+
+            color:#222;
+        }
+
+        /* FORM */
+
+        .row{
+
+            display:grid;
+
+            grid-template-columns:1fr 1fr;
+
+            gap:25px;
+
+            margin-bottom:25px;
+        }
+
+        .form-group{
+
+            display:flex;
+
+            flex-direction:column;
+        }
+
+        label{
+
+            margin-bottom:10px;
+
+            font-size:18px;
+
+            font-weight:bold;
+
+            color:#333;
+        }
+
+        input,
+        textarea,
+        select{
+
+            padding:16px;
+
+            border:1px solid #ddd;
+
+            border-radius:14px;
+
+            outline:none;
+
+            font-size:16px;
+
+            transition:0.3s;
+
+            background:#fafafa;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus{
+
+            border-color:#ff5a36;
+
+            background:white;
+
+            box-shadow:
+            0 0 10px rgba(255,90,54,0.2);
+        }
+
+        textarea{
+
+            resize:none;
+
+            height:140px;
+        }
+
+        /* IMAGE PREVIEW */
+
+        .image-preview{
+
+            width:100%;
+
+            height:220px;
+
+            margin-top:15px;
+
+            border-radius:20px;
+
+            overflow:hidden;
+
+            background:#eee;
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            color:#777;
+
+            font-size:18px;
+        }
+
+        .image-preview img{
+
+            width:100%;
+
+            height:100%;
+
+            object-fit:cover;
+        }
+
+        /* BUTTON */
+
+        .submit-btn{
+
+            width:100%;
+
+            padding:18px;
+
+            border:none;
+
+            border-radius:18px;
+
+            background:linear-gradient(
+                45deg,
+                #ff5a36,
+                #ff784e
+            );
+
+            color:white;
+
+            font-size:20px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            margin-top:25px;
+
+            transition:0.3s;
+        }
+
+        .submit-btn:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:
+            0 10px 20px rgba(255,90,54,0.3);
+        }
+
+        /* SUCCESS MESSAGE */
+
+        .success{
+
+            display:none;
+
+            margin-top:25px;
+
+            background:#28c76f;
+
+            color:white;
+
+            padding:18px;
+
+            border-radius:14px;
+
+            text-align:center;
+
+            font-size:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+            FitZone
+
+        </div>
+
+        <a href="#">Dashboard</a>
+
+        <a href="#">Create Offer</a>
+
+        <a href="#">Manage Offers</a>
+
+        <a href="#">Bookings</a>
+
+        <a href="#">Customers</a>
+
+        <a href="#">Analytics</a>
+
+        <a href="#">Logout</a>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <h1>Create Offer</h1>
+
+            <div class="admin-box">
+
+                Welcome, Admin
+
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="form-container">
+
+            <h2 class="form-title">
+
+                Add New Fitness Offer
+
+            </h2>
+
+            <form id="offerForm">
+
+                <!-- ROW 1 -->
+
+                <div class="row">
+
+                    <div class="form-group">
+
+                        <label>Offer Title</label>
+
+                        <input
+                        type="text"
+                        placeholder="Gym Trial Offer">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Category</label>
+
+                        <select>
+
+                            <option>Gym</option>
+
+                            <option>Yoga</option>
+
+                            <option>Zumba</option>
+
+                            <option>CrossFit</option>
+
+                            <option>Personal Training</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- ROW 2 -->
+
+                <div class="row">
+
+                    <div class="form-group">
+
+                        <label>Original Price</label>
+
+                        <input
+                        type="number"
+                        placeholder="499">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Offer Price</label>
+
+                        <input
+                        type="number"
+                        placeholder="99">
+
+                    </div>
+
+                </div>
+
+                <!-- ROW 3 -->
+
+                <div class="row">
+
+                    <div class="form-group">
+
+                        <label>Start Date</label>
+
+                        <input type="date">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>End Date</label>
+
+                        <input type="date">
+
+                    </div>
+
+                </div>
+
+                <!-- ROW 4 -->
+
+                <div class="row">
+
+                    <div class="form-group">
+
+                        <label>Start Time</label>
+
+                        <input type="time">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>End Time</label>
+
+                        <input type="time">
+
+                    </div>
+
+                </div>
+
+                <!-- ROW 5 -->
+
+                <div class="row">
+
+                    <div class="form-group">
+
+                        <label>Total Capacity</label>
+
+                        <input
+                        type="number"
+                        placeholder="20">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Status</label>
+
+                        <select>
+
+                            <option>Active</option>
+
+                            <option>Paused</option>
+
+                            <option>Draft</option>
+
+                            <option>Cancelled</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label>Description</label>
+
+                    <textarea
+                    placeholder="Enter offer description..."></textarea>
+
+                </div>
+
+                <!-- TERMS -->
+
+                <div class="form-group">
+
+                    <label>Terms & Conditions</label>
+
+                    <textarea
+                    placeholder="Enter terms and conditions..."></textarea>
+
+                </div>
+
+                <!-- IMAGE -->
+
+                <div class="form-group">
+
+                    <label>Upload Offer Image</label>
+
+                    <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*">
+
+                    <div class="image-preview" id="preview">
+
+                        Image Preview
+
+                    </div>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button
+                type="submit"
+                class="submit-btn">
+
+                    Create Offer
+
+                </button>
+
+                <!-- SUCCESS -->
+
+                <div class="success" id="successMsg">
+
+                    Offer Created Successfully 🎉
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // IMAGE PREVIEW
+
+        const imageInput =
+        document.getElementById("imageInput");
+
+        const preview =
+        document.getElementById("preview");
+
+        imageInput.addEventListener(
+            "change",
+            function(){
+
+                const file =
+                this.files[0];
+
+                if(file){
+
+                    const reader =
+                    new FileReader();
+
+                    reader.onload =
+                    function(e){
+
+                        preview.innerHTML =
+
+                        `<img src="${e.target.result}">`;
+
+                    };
+
+                    reader.readAsDataURL(file);
+
+                }
+
+            }
+        );
+
+        // FORM SUBMIT
+
+        const form =
+        document.getElementById("offerForm");
+
+        const success =
+        document.getElementById("successMsg");
+
+        form.addEventListener(
+            "submit",
+            function(event){
+
+                event.preventDefault();
+
+                success.style.display = "block";
+
+                setTimeout(function(){
+
+                    success.style.display = "none";
+
+                },3000);
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
